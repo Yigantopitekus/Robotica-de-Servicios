@@ -1,9 +1,14 @@
 # Mobtecarlo Loc
-En esta practica se nos pide diseñar un algoritmo de montecarlo para una aspiradora de gamma alta, que tiene que poder autolocalizarse.
+En esta practica se nos pide diseñar un algoritmo de montecarlo para una aspiradora de gamma alta, que tiene que poder autolocalizarse. Para ello necesitamos modelar un conjunto de particulas, inicalmente aleatorias y simular una medida del laser para cada particula, donde cada particula simula una posible posición del robot **(x,y,yaw)** . Después se compara cada simulación de medición de láser con la medición real del laser, para asignar unos pesos a cada partícula en función del error hallado. Una vez repartidos los pesos, se aplica el algoritmo de la ruleta, donde cuanto mayor peso tenga un particula mas posibilidades hay de que se duplique. "Se gira la ruleta" tantas veces como partículas haya, en la partícula donde caiga, se duplica, y las que no hayan obtenido tiradas se eliminan.
 ## Registro
 PAra poder relacionar las coordenadas del robot con los pixeles del mapa necesitamos 2 funciones para pasarlas de un tipo a otro. Podemos usar las mismas funciones que en la p1 que funcionaban con una matriz de transformación.
 ## Primer conjunto de particulas aleatorias
+
+### Inicio
 Para comenzar con el algoritmo, necesitamos generar un conjunto de particulas generadas al azar alrededor del mapa. Para ello usamos una funcion especifica para esto que usa _np.random.uniform_ para generar los pares de pixeles, que despues se pasan a coordenadas usando las funciones del registro.
-Los pares se generan como pixeles, ya que conocemos las dimensiones del mapa (1012x1012), y facilita comprobar si la particula cae en un obstaculo. AL añadirlo a la lista, se pasa a coordenadas de gazebo, ya que lo requiere _WUI.showParticles()_. COmo la matriz de conversion no es perfecta, algunas de las particulas generadas aparecen dentro de un obstáculo, cerca del borde, al pasardo a coordenadas de gazebo.
+Los pares se generan como pixeles, ya que conocemos las dimensiones del mapa (1012x1012), y facilita comprobar si la particula cae en un obstaculo. Tras pasarlo a coordenadas, se le genera tambien un yaw aleatorio, y se les asigna un peso igual a todas las particulas _1/N_. AL añadirlo a la lista, se pasa a coordenadas de gazebo, ya que lo requiere _WUI.showParticles()_. COmo la matriz de conversion no es perfecta, algunas de las particulas generadas aparecen dentro de un obstáculo, cerca del borde, al pasardo a coordenadas de gazebo.
+
+### Perdido
+Para detectar si el robot se ha perdido durante la ejecución, se calcula el error de la mejor particula, y si supera cierto umbral se regenera el conjunto de particulas desde 0, tal como se hace en el inicio de la ejecucion. Esto es inprescindible para controlar la localización cuanto las partículas convergen en un lugar incorrecto. Pero también hay que tener en cuenta que si el umbral es muy bajo el robot se perderá muy facilmente con lecturas ruidosas o complicadas.
 <img width="891" height="608" alt="image" src="https://github.com/user-attachments/assets/a9b9071c-d9fc-4c7b-ba6d-83090be4e8fb" />
 
