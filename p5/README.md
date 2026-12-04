@@ -12,3 +12,6 @@ Los pares se generan como pixeles, ya que conocemos las dimensiones del mapa (10
 Para detectar si el robot se ha perdido durante la ejecución, se calcula el error de la mejor particula, y si supera cierto umbral se regenera el conjunto de particulas desde 0, tal como se hace en el inicio de la ejecucion. Esto es inprescindible para controlar la localización cuanto las partículas convergen en un lugar incorrecto. Pero también hay que tener en cuenta que si el umbral es muy bajo el robot se perderá muy facilmente con lecturas ruidosas o complicadas.
 <img width="891" height="608" alt="image" src="https://github.com/user-attachments/assets/a9b9071c-d9fc-4c7b-ba6d-83090be4e8fb" />
 
+## Movimiento de las partículas y el robot
+
+### Robot
