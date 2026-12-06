@@ -14,4 +14,11 @@ Para detectar si el robot se ha perdido durante la ejecución, se calcula el err
 
 ## Movimiento de las partículas y el robot
 
+Necesitamos ser capaces de simular el movimiento de las particulas para que se asemeje al movimento del robot, para ello necesitamos un movimiento controlado.
 ### Robot
+El movimiento del robot es un bump and go sencillo, es decir, avanza, se choca, retrocede un poco y gira. Cada una distancia determinada por un parametro se toma el estado del robot para poder realizar la simulacion del movimiento de particulas y compararlas con el laser real
+
+[Screencast from 2026-12-06 12-20-07.webm](https://github.com/user-attachments/assets/7cc2b0c1-a49d-4cec-a1f6-6733bf6f5352)
+
+### Partículas
+Para cada distancia _dt_ + _dalpha_ que gira o recorre el robot, se aplica el mimso movimiento a acada particula del conjunto, tomando como referencia la diferencia entre posiciones consecutivas del robot.  
