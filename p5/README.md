@@ -36,6 +36,10 @@ Para seleccionar las particulas que se duplican y las que se eliminan, se usa el
 Para que esto funcione es importante que tanto los valores generados como los valores de los pesos no sumen mas de 1, por lo que se necesita normalizar los pesos.
 
 ### Remuestreo de partículas
-Tras obtener los resultados de la ruleta podemos  empezar el remuestreo. Cada partucula tiene un numero X de resultados donde la ruleta cae en ella, esa partícula se duplica X veces, y se le aplica un rido gaussiano de media 0 tanto a la orientacion como a la posicion. Si no se simulase el ruido, todas las particulas acabarian convergiendo en la misma partículacomo se puede ver en este ejemplo.
+Tras obtener los resultados de la ruleta podemos  empezar el remuestreo. Cada partícula tiene un numero X de resultados donde la ruleta cae en ella, esa partícula se duplica X veces, y se le aplica un rido gaussiano de media 0 tanto a la orientacion como a la posicion. Si no se simulase el ruido, todas las particulas acabarian convergiendo en la misma partículacomo se puede ver en este ejemplo.
 
 [Screencast from 2026-12-06 19-26-08.webm](https://github.com/user-attachments/assets/4b9f3360-f1f1-4ab8-aa7b-10a8d84dd923)
+
+Siguiendo esta lógica para el resto de partículas, el resultado  es que , por probabilidad, tras algunas iteraciones, las particulas con menores peso deberían desaparecer y las  partículas convergen en una nube donde estaría el robot. En algunos casos la posicion del robot convergia en una posicion erronea y tardaba mucho en darse por perdido, por lo que añadí una opión que forzaba a que un porcentaje pequeño de las partículas del conjunto fuese aleatorio, para aumentar la posibilidad de que las partículas se movilizaran a otra posible posicióm
+
+Con:
