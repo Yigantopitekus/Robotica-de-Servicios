@@ -21,4 +21,10 @@ El movimiento del robot es un bump and go sencillo, es decir, avanza, se choca, 
 [Screencast from 2026-12-06 12-20-07.webm](https://github.com/user-attachments/assets/7cc2b0c1-a49d-4cec-a1f6-6733bf6f5352)
 
 ### Partículas
-Para cada distancia _dt_ + _dalpha_ que gira o recorre el robot, se aplica el mimso movimiento a acada particula del conjunto, tomando como referencia la diferencia entre posiciones consecutivas del robot.  
+Para cada distancia _dt_ + _dalpha_ que gira o recorre el robot, se aplica el mimso movimiento a cada particula del conjunto, tomando como referencia la diferencia entre posiciones consecutivas del robot. Tambien se incluye un ruido gaussiano de media 0, para simular el ruido de los actuadores durante el movimiento, aunque el ruido es pequeño el ruido es independiente para la rotacion y la translación.
+
+## Laser Simulado
+Tras simular el movimiento del robot en cada partícula, se proyectan 180 "haces", representando todos los angulos del robot, aunque para mejorar el rendimiento se puede reducir para que se hagan representen menos angulos lo que puede empeorar la precisión. La representación de cada haz es una linea recta dada una orientación a partir de la posición y orientación oiginal de la particula debijada en el mapa conocido, la linea se genera en trozos muy pequeños para poder detectar paredes aunque sean finas, la distancia del laser simulado termina al toparse con un obstáculo o al llegar al máximo del laser.
+
+## Asignar Pesos
+Para asignar los pesos, se tiene que comparar para cada partícula, la simulación del laser generada con la medicion real, se comparan las distancias de cada laser (simulado vs real) en los angulos correspondientes.El peso final de cada partícula se calcula como el error medio de todos los láseres.
