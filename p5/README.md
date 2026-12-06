@@ -1,3 +1,5 @@
+[Screencast from 2026-12-07 00-26-04.webm](https://github.com/user-attachments/assets/77b3c1fa-9410-4dda-a6fb-85fa2cbaea5c)
+[Screencast from 2026-12-07 00-26-04.webm](https://github.com/user-attachments/assets/9543b168-c52f-4949-a27c-f9fffe3189b7)
 # Montecarlo Loc
 En esta practica se nos pide diseñar un algoritmo de montecarlo para una aspiradora de gamma alta, que tiene que poder autolocalizarse. Para ello necesitamos modelar un conjunto de particulas, inicalmente aleatorias y simular una medida del laser para cada particula, donde cada particula simula una posible posición del robot **(x,y,yaw)** . Después se compara cada simulación de medición de láser con la medición real del laser, para asignar unos pesos a cada partícula en función del error hallado. Una vez repartidos los pesos, se aplica el algoritmo de la ruleta, donde cuanto mayor peso tenga un particula mas posibilidades hay de que se duplique. "Se gira la ruleta" tantas veces como partículas haya, en la partícula donde caiga, se duplica, y las que no hayan obtenido tiradas se eliminan.
 ## Registro
@@ -43,3 +45,10 @@ Tras obtener los resultados de la ruleta podemos  empezar el remuestreo. Cada pa
 Siguiendo esta lógica para el resto de partículas, el resultado  es que , por probabilidad, tras algunas iteraciones, las particulas con menores peso deberían desaparecer y las  partículas convergen en una nube donde estaría el robot. En algunos casos la posicion del robot convergia en una posicion erronea y tardaba mucho en darse por perdido, por lo que añadí una opión que forzaba a que un porcentaje pequeño de las partículas del conjunto fuese aleatorio, para aumentar la posibilidad de que las partículas se movilizaran a otra posible posicióm
 
 Con:
+
+[Screencast from 2026-12-06 20-02-54.webm](https://github.com/user-attachments/assets/28f75a46-96a5-4539-b751-65ac704e733c)
+
+Sin:
+
+[Screencast from 2026-12-07 00-26-04.webm](https://github.com/user-attachments/assets/0ede7a1d-ed04-4c0b-8489-b94294ddb304)
+
