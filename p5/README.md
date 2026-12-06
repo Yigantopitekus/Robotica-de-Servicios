@@ -52,3 +52,28 @@ Sin:
 
 [Screencast from 2026-12-07 00-26-04.webm](https://github.com/user-attachments/assets/0ede7a1d-ed04-4c0b-8489-b94294ddb304)
 
+## Estimacion de la posición del robot
+Es necesario seleccionar una posible posición donde representar al robot, para ello hay que elegir la posición mas posible entre las particulas  del conjunto. En mi caso, la posicion del robot es la media de la nube de puntos respecto de la mejor hipotesis. Se descartan las partículas mas lejanas y/o con angulos mas erroneos (EJ: el 10% de las particulas mas equivocadas), y se calcula una media de las particulas mas cercanas a la partícula con mayor peso.
+
+## Parametros
+Para comprobar la robustez y el comportamiento del programa, podemos cambiar los valores de algunos parametros clave para probar varios casos.
+
+1. N_PARTICULAS: volumen del conjunto
+2. N_haces: angulos del laser que se simulan y comparan
+3. SIG_ROT,SIG_TRANS: ruido del modelo de movimiento
+4. JITTER_POS,JITTER_YAW: ruido en el remuestreo
+5. DIST_ACTUALIZACION, ANG_ACTUALIZACION: intervalo de iteracion
+6. UMBRAL_PERDIDO: umbral para declarar el robot como perdido
+
+# Caso 1: Compromiso entre Haces y Particulas
+Evidentemente cuanto mayor sean los valores, mas informacion se obtiene y el algoritmo deeria ser mejor, sin embargo, tambien aumenta el coste computacional y hace que vaya muy lento. Por otro lado si se piden my poco, el algoritmo sera muy rapido pero poco preciso.
+
+## Muchas particulas y muhcos haces (500,180)
+[Screencast from 2026-12-07 00-51-21.webm](https://github.com/user-attachments/assets/9abdf2f5-164d-4845-9e26-28f76fb667a6)
+## Pocas particulas y pocos haces (50,30)
+
+[Screencast from 2026-12-07 00-53-44.webm](https://github.com/user-attachments/assets/4f6612ed-2ebc-4b81-b7ae-4227d9b6ad5a)
+## Equilibrado (100,50)
+
+[Screencast from 2026-12-07 00-52-43.webm](https://github.com/user-attachments/assets/34e0f929-a1e6-4958-a058-d52b5aacbc31)
+
