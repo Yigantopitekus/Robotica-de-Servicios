@@ -1,4 +1,4 @@
-# Mobtecarlo Loc
+# Montecarlo Loc
 En esta practica se nos pide diseñar un algoritmo de montecarlo para una aspiradora de gamma alta, que tiene que poder autolocalizarse. Para ello necesitamos modelar un conjunto de particulas, inicalmente aleatorias y simular una medida del laser para cada particula, donde cada particula simula una posible posición del robot **(x,y,yaw)** . Después se compara cada simulación de medición de láser con la medición real del laser, para asignar unos pesos a cada partícula en función del error hallado. Una vez repartidos los pesos, se aplica el algoritmo de la ruleta, donde cuanto mayor peso tenga un particula mas posibilidades hay de que se duplique. "Se gira la ruleta" tantas veces como partículas haya, en la partícula donde caiga, se duplica, y las que no hayan obtenido tiradas se eliminan.
 ## Registro
 PAra poder relacionar las coordenadas del robot con los pixeles del mapa necesitamos 2 funciones para pasarlas de un tipo a otro. Podemos usar las mismas funciones que en la p1 que funcionaban con una matriz de transformación.
@@ -28,3 +28,14 @@ Tras simular el movimiento del robot en cada partícula, se proyectan 180 "haces
 
 ## Asignar Pesos
 Para asignar los pesos, se tiene que comparar para cada partícula, la simulación del laser generada con la medicion real, se comparan las distancias de cada laser (simulado vs real) en los angulos correspondientes.El peso final de cada partícula se calcula  a partir de el error medio de todos los láseres, de tal manera que cuanto mayor error medio tenga, menor peso tendrá.
+
+## Remuestreo
+### Algoritmo de la ruleta
+Para seleccionar las particulas que se duplican y las que se eliminan, se usa el algoritmo de la ruleta. Tras haber asignado los pesos, se crea un array ordenado con los pesos de cada particula. Y para seleccionar una partícula se genera un numero aleatorio con _np.random.rand(n)_ (genera n numeros aleatorios de 0 a 1), cada numero representa un giro de la ruleta. Para cada numero generado se busca en el array a que partícula pertenece, esto es buscar en que rango de valores se encuentra, cuanto mayor sea el peso, mayor es el rango de la particula.
+
+Para que esto funcione es importante que tanto los valores generados como los valores de los pesos no sumen mas de 1, por lo que se necesita normalizar los pesos.
+
+### Remuestreo de partículas
+Tras obtener los resultados de la ruleta podemos  empezar el remuestreo. Cada partucula tiene un numero X de resultados donde la ruleta cae en ella, esa partícula se duplica X veces, y se le aplica un rido gaussiano de media 0 tanto a la orientacion como a la posicion. Si no se simulase el ruido, todas las particulas acabarian convergiendo en la misma partículacomo se puede ver en este ejemplo.
+
+[Screencast from 2026-12-06 19-26-08.webm](https://github.com/user-attachments/assets/4b9f3360-f1f1-4ab8-aa7b-10a8d84dd923)
