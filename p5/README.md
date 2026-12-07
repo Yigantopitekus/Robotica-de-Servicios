@@ -77,3 +77,32 @@ Evidentemente cuanto mayor sean los valores, mas informacion se obtiene y el alg
 
 [Screencast from 2026-12-07 00-52-43.webm](https://github.com/user-attachments/assets/34e0f929-a1e6-4958-a058-d52b5aacbc31)
 
+# Caso 2: Distancia y angulo de actualizacion
+En este caso hay que tener en cuenta que cuanto menos se tarde en obtener nuevas particulas, ejor funcionara el algoritmo y mas a tiempo real será pero ocurre lo mismo que con el caso anterior. Cuanto menor sea la distancia/angulo de actualizacion, mas computo se requiere  hacer y sería necesario equilibrar el numero de particulas y haces de acuerdo al objetivo.
+
+Además si las medidas son demasiado seguidas, las medidas van a ser muy parecidas entre iteraciones, lo que puede provocar problemas.
+
+## Distancia y angulo altos (0.4m, 0.2 rad)
+[Screencast from 2026-12-07 01-01-32.webm](https://github.com/user-attachments/assets/eb525a43-4e0b-47f9-b3ac-be67d352125d)
+
+## Distancia y angulo bajos (0.01m, 0.005rad)-particulas y haces (100,50)
+
+[Screencast from 2026-12-07 00-53-44.webm](https://github.com/user-attachments/assets/4f6612ed-2ebc-4b81-b7ae-4227d9b6ad5a)
+
+En este caso las medidas se dan en un intervalo demasiado pequeño
+## Distancia y angulo bajos (0.01m, 0.005rad)-particulas y haces (500,90)
+[Screencast from 2026-12-07 01-05-41.webm](https://github.com/user-attachments/assets/c8352282-79e7-4d96-ab19-f61df7d8dc7d)
+En este caso no se da a basto para calcular.
+## Caso mas equilibrado (0.1m, 0.08rad)- (250,90)
+[Screencast from 2026-12-07 01-10-17.webm](https://github.com/user-attachments/assets/72065692-59ce-4ff8-ab09-2cf60f744541)
+
+# Caso 3: Velocidades
+La velocidad que lleve el robot tambien es muy importante, si va muy lento no importa tanto porque mi programa itera en funcion de la distancia recorrida, pero si va muy rapido, pero por eso mismo, si se va muy rapido, se debe iterar con mas frecuencia y por ende hacer los calculos mas rapido.
+
+# Velocidad alta (misma configuracion que caso 2 equilibrado)
+[Screencast from 2026-12-07 01-16-00.webm](https://github.com/user-attachments/assets/93a558fe-7138-40ba-895f-91a83c0170f5)
+
+# Velocidad alta (Menos particulas y haces)
+
+
+
