@@ -1,5 +1,3 @@
-[Screencast from 2026-12-07 00-26-04.webm](https://github.com/user-attachments/assets/77b3c1fa-9410-4dda-a6fb-85fa2cbaea5c)
-[Screencast from 2026-12-07 00-26-04.webm](https://github.com/user-attachments/assets/9543b168-c52f-4949-a27c-f9fffe3189b7)
 # Montecarlo Loc
 En esta practica se nos pide diseñar un algoritmo de montecarlo para una aspiradora de gamma alta, que tiene que poder autolocalizarse. Para ello necesitamos modelar un conjunto de particulas, inicalmente aleatorias y simular una medida del laser para cada particula, donde cada particula simula una posible posición del robot **(x,y,yaw)** . Después se compara cada simulación de medición de láser con la medición real del laser, para asignar unos pesos a cada partícula en función del error hallado. Una vez repartidos los pesos, se aplica el algoritmo de la ruleta, donde cuanto mayor peso tenga un particula mas posibilidades hay de que se duplique. "Se gira la ruleta" tantas veces como partículas haya, en la partícula donde caiga, se duplica, y las que no hayan obtenido tiradas se eliminan.
 ## Registro
@@ -100,13 +98,18 @@ En este caso no se da a basto para calcular.
 La velocidad que lleve el robot tambien es muy importante, si va muy lento no importa tanto porque mi programa itera en funcion de la distancia recorrida, pero si va muy rapido, pero por eso mismo, si se va muy rapido, se debe iterar con mas frecuencia y por ende hacer los calculos mas rapido.
 
 ## Velocidad alta (misma configuracion que caso 2 equilibrado)
+
 [Screencast from 2026-12-07 01-16-00.webm](https://github.com/user-attachments/assets/93a558fe-7138-40ba-895f-91a83c0170f5)
 
 ## Velocidad alta (Menos particulas y haces)
 
 [Screencast from 2026-12-07 01-18-10.webm](https://github.com/user-attachments/assets/3474fc2b-e89b-414b-9912-8c9a6e278c46)
+
 En este caso, el algoritmo le sigue el ritmo al robot, pero a costa de precision (caso exagerado)
 
-# Ejemplo final funcional
+# Ejemplos finales funcionales
+
 [Screencast from 2026-12-07 01-21-41.webm](https://github.com/user-attachments/assets/68782d77-4f59-46dc-bbf5-11dcdbaf198f)
+
+[Screencast from 2026-12-07 00-26-04.webm](https://github.com/user-attachments/assets/77b3c1fa-9410-4dda-a6fb-85fa2cbaea5c)
 
