@@ -67,10 +67,13 @@ Para comprobar la robustez y el comportamiento del programa, podemos cambiar los
 Evidentemente cuanto mayor sean los valores, mas informacion se obtiene y el algoritmo deeria ser mejor, sin embargo, tambien aumenta el coste computacional y hace que vaya muy lento. Por otro lado si se piden my poco, el algoritmo sera muy rapido pero poco preciso.
 
 ## Muchas particulas y muhcos haces (500,180)
+
 [Screencast from 2026-12-07 00-51-21.webm](https://github.com/user-attachments/assets/9abdf2f5-164d-4845-9e26-28f76fb667a6)
+
 ## Pocas particulas y pocos haces (50,30)
 
 [Screencast from 2026-12-07 00-53-44.webm](https://github.com/user-attachments/assets/4f6612ed-2ebc-4b81-b7ae-4227d9b6ad5a)
+
 ## Equilibrado (100,50)
 
 [Screencast from 2026-12-07 00-52-43.webm](https://github.com/user-attachments/assets/34e0f929-a1e6-4958-a058-d52b5aacbc31)
@@ -89,9 +92,11 @@ Además si las medidas son demasiado seguidas, las medidas van a ser muy parecid
 
 En este caso las medidas se dan en un intervalo demasiado pequeño
 ## Distancia y angulo bajos (0.01m, 0.005rad)-particulas y haces (500,90)
+
 [Screencast from 2026-12-07 01-05-41.webm](https://github.com/user-attachments/assets/c8352282-79e7-4d96-ab19-f61df7d8dc7d)
 En este caso no se da a basto para calcular.
 ## Caso mas equilibrado (0.1m, 0.08rad)- (250,90)
+
 [Screencast from 2026-12-07 01-10-17.webm](https://github.com/user-attachments/assets/72065692-59ce-4ff8-ab09-2cf60f744541)
 
 # Caso 3: Velocidades
