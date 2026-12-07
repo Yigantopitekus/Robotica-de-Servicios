@@ -99,10 +99,14 @@ En este caso no se da a basto para calcular.
 # Caso 3: Velocidades
 La velocidad que lleve el robot tambien es muy importante, si va muy lento no importa tanto porque mi programa itera en funcion de la distancia recorrida, pero si va muy rapido, pero por eso mismo, si se va muy rapido, se debe iterar con mas frecuencia y por ende hacer los calculos mas rapido.
 
-# Velocidad alta (misma configuracion que caso 2 equilibrado)
+## Velocidad alta (misma configuracion que caso 2 equilibrado)
 [Screencast from 2026-12-07 01-16-00.webm](https://github.com/user-attachments/assets/93a558fe-7138-40ba-895f-91a83c0170f5)
 
-# Velocidad alta (Menos particulas y haces)
+## Velocidad alta (Menos particulas y haces)
 
+[Screencast from 2026-12-07 01-18-10.webm](https://github.com/user-attachments/assets/3474fc2b-e89b-414b-9912-8c9a6e278c46)
+En este caso, el algoritmo le sigue el ritmo al robot, pero a costa de precision (caso exagerado)
 
+# Ejemplo final funcional
+[Screencast from 2026-12-07 01-21-41.webm](https://github.com/user-attachments/assets/68782d77-4f59-46dc-bbf5-11dcdbaf198f)
 
