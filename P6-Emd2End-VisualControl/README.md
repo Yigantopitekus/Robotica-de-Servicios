@@ -7,4 +7,32 @@ El ejercicio nos facilita un dataset balanceado para entrenar un modelo, consta 
 
 imagen| velocidad lineal | veocidad angular
 
-Se lee la tabla para saber como entrenar al robot respecto a cada imagen. El dataset contiene informacion de los 4 circuitos, y al estar balanceado no contiene tipos de imagenes  de manera uniforme, es decir, la misma cantidad de cada tipo de imagen: recta,curva suave izquierda,curva brusca derecha etc...
+Se lee la tabla para saber como entrenar al robot respecto a cada imagen. El dataset contiene informacion de los 4 circuitos, y al estar balanceado contiene tipos de imagenes  de manera uniforme, es decir, la misma cantidad de cada tipo de imagen: recta,curva suave izquierda,curva brusca derecha etc... 
+
+## Entrenamiento
+Para este primer caso vamos a usar la red convolucional PilotNet, con PyTorch, a la red le vamos a mandar la camara del coche y nos tiene que devolver una velocidad lineal y la angular.
+
+### Preparacion de datos
+Como el dataset ya viene balanceado tampoco hay que hacer la gran cosa pero si conviene tener cuidado al emplearlo. Para empezar, la entrada de imagenes para PilotNet debe ser  en RGB y en 200x66, que es el tamaño de referencia que indica PilotNet de NVIDIA. 
+Por otro lado **v** y **w** se normalizan de 0 a 1 para que ninguna tenga mas peso que la otra, pero es importante deshacerlo al exportar para que el modelo de valores reales
+
+### División de datos
+Para poder testear el modelo, usamos un 80% de los datos para entrenar y un 20% de los datos para testear, las muestras se separan "al azar", usando un _random_state_, pero el resultado seria igual si su valor no varía, esto permita que sea reproducible.
+
+### Red Neuronal
+Algunos parametros a mencionar son, que se añade una _capa_de_dropout_ para evitar sobreajuste, esto es, si durante varias epocas seguidas el modelo no mejora notablemente su precision el entrenamiento para. De esta manera,  el modelo ya no esta aprendiendo mucho mas, si siguiese empezaria a memorizar las escenas en lugar de generalizar.
+
+### Entrenamiento
+La fase de entrenamiento es un bucle donde se pasan lotes de imagenes y el modelo intenta predecir la v y w adecuadas, se comparan con los valores del experto y se calcula el error con una función de pérdiada en función del error, se ajustan los pesos de la red neuronal.
+
+La función de perdida escogida en la MSE (media de errores cuadrados), asífunción es que va a intentar corregir los errores muy grandes mas que los pequeños. Esta parte, como se ha dicho antes, se hace con v y w normalizadas para que ninguna pese mas que la otra.
+
+Se usa el optimiazador Adam, el optimizador decide como cambiar el peso a partir del error. Este en concreto ajusta los pesos por separado. Usa un _learning_rate_ de 0.001, si fuese muy grande intentaria corregir en exceso y si fuese muy bajo le costaria mas aprender (mas lento)
+
+Otra cosa que se ha mencionado tambien, es que al final de cada epoca se mide el error de las imagenes de validacion, si no mejora en 5 epocas seguidas se para.
+
+### Validacion
+La validacion se basa en el MSE, MAE y R²
+
+
+
