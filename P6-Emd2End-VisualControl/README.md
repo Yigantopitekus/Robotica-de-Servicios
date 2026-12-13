@@ -34,5 +34,15 @@ Otra cosa que se ha mencionado tambien, es que al final de cada epoca se mide el
 ### Validacion
 La validacion se basa en el MSE, MAE y R²
 
+- MSE: Error cuadratico medio
+- MAE: Error medio absoluto, cuanto se desvia de media la prediccion, cuanto mas baja mejor
+- R²: Proporcion de variación de los datos que el modelo puede predecir, va de 0 a 1, si es 1 lo hace perfecto y si es 0 no es mejor que hacerlo al azar.
 
+
+
+```
+v: MSE 0.0249 | MAE 0.0702 | R2 0.9747
+w: MSE 0.0103 | MAE 0.0686 | R2 0.9872
+```
+## Resultados
 
