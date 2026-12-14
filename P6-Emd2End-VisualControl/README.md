@@ -46,3 +46,6 @@ w: MSE 0.0103 | MAE 0.0686 | R2 0.9872
 ```
 ## Resultados
 
+https://github.com/user-attachments/assets/cac447e1-274f-41b1-b6ed-1609e6d7a07e
+
+
