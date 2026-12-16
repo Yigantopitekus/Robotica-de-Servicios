@@ -50,7 +50,7 @@ https://github.com/user-attachments/assets/cac447e1-274f-41b1-b6ed-1609e6d7a07e
 
 
 # Dataset Desbalanceado
-El siguiente paso para probar un modelo entrenado es hacer nuestro propio dataset, pero primero vamos a estudiar el comportamiento del modelo usando un dataset sin balancear. Los datos recaudados para este dataset son aproximadamente 36K imagenes de los 3 circuitos, recorrido por defecto y empezando mirando al otro lado. Y se prueba en simple circuit.
+El siguiente paso para probar un modelo entrenado es hacer nuestro propio dataset, pero primero vamos a estudiar el comportamiento del modelo usando un dataset sin balancear. Los datos recaudados para este dataset son aproximadamente 31K imagenes de los 3 circuitos, recorrido por defecto y empezando mirando al otro lado. Y se prueba en simple circuit.
 
 ## Entrenamiento
 Los parametros de entrenamiento de este caso son similares, los cambios estan en la preparacion de los datos, en especial la recopilación.
@@ -87,3 +87,5 @@ En total salió lo siguiente:
 | brusco_derecha | 2.566 | 2.456 |
 | brusco_izquierda | 2.456 | 2.456 |
 | **Total** | **31.928** | **12.280** |
+
+La idea del undersampling es quitar muestras de las clases que mas tienen hasta que se igualen con las que menos tienen, la lógica detras de esto es que si predomina una sola clase sobre el resto, lo mas probable es que haya muchisimas muestras que no aportan informacion nueva ya que son extremadamente similares a otras, lo que puede hacer que el modelo se "acostumbre" a esos casos ya que es de lo que mas hay. Por otro lado hay que tener cuidado porque haciendo esto se podría perder informacion valiosa.
