@@ -66,3 +66,9 @@ w: MSE 0.0058 | MAE 0.0350 | R2 0.9361
 ```
 Los errores MSE y MAE bajan lo cual es bueno porque significa que el modelo se aleja menos en general del valor del experto. Pero en cuanto a R², **v**  se mantiene mas o meno sigual pero **w** baja, esto indica que el modelo ha perdido un poco de la capacidad que tenía para predecir los giros. Pero no baja muy drasticamente por lo que no es grave.
 
+## Resultados
+
+https://github.com/user-attachments/assets/2207c48c-5507-44e6-98da-a72f7d67f0d4
+
+
+
