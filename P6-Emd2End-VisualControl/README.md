@@ -44,8 +44,16 @@ La validacion se basa en el MSE, MAE y R²
 v: MSE 0.0249 | MAE 0.0702 | R2 0.9747
 w: MSE 0.0103 | MAE 0.0686 | R2 0.9872
 ```
-## Resultados
+### Resultados
 
 https://github.com/user-attachments/assets/cac447e1-274f-41b1-b6ed-1609e6d7a07e
 
 
+# Dataset Desbalanceado
+El siguiente paso para probar un modelo entrenado es hacer nuestro propio dataset, pero primero vamos a estudiar el comportamiento del modelo usando un dataset sin balancear. Los datos recaudados para este dataset son aproximadamente 36K imagenes de los 3 circuitos, recorrido por defecto y empezando mirando al otro lado. Y se prueba en simple circuit.
+
+## Entrenamiento
+Los parametros de entrenamiento de este caso son similares, los cambios estan en la preparacion de los datos, en especial la recopilación.
+
+### Recopilacion de los datos
+Para formar el dataset he usado la soulcion de el sigelineas algoritmica, donde cada N=5 iteraciones se guarda la imagen de la calcula junto con los valores generados por el control, esto se registra en un data.csv para mantener los datos ordenados. Es importante no hacerlo en cada iteracion ya que seria malgastar espacio y tiempo porque muchas imagenes serian casi iguales y no aportarian informacion nueva. Para obtener aun mas datos, se recorren los circuitos del derecho y del revés.
