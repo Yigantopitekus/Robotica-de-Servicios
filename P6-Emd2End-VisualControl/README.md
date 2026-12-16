@@ -127,3 +127,9 @@ w: MSE 0.0044 | MAE 0.0365 | R2 0.9506
 ```
 
 Es el mejor en MSE de v y w y el mejor R² de w hasta ahora. MSE baja  pero el MAE casi no se mueve. Es decir, el error típico no cambia, lo que se reduce son los errores grandes. Además, usar solo imágenes originales en validación evita que el modelo "gane" por memorizar duplicados.
+
+## Resultados
+
+
+https://github.com/user-attachments/assets/593800f6-9b2e-429d-a84e-d6bb0b097872
+
