@@ -56,4 +56,13 @@ El siguiente paso para probar un modelo entrenado es hacer nuestro propio datase
 Los parametros de entrenamiento de este caso son similares, los cambios estan en la preparacion de los datos, en especial la recopilación.
 
 ### Recopilacion de los datos
-Para formar el dataset he usado la soulcion de el sigelineas algoritmica, donde cada N=5 iteraciones se guarda la imagen de la calcula junto con los valores generados por el control, esto se registra en un data.csv para mantener los datos ordenados. Es importante no hacerlo en cada iteracion ya que seria malgastar espacio y tiempo porque muchas imagenes serian casi iguales y no aportarian informacion nueva. Para obtener aun mas datos, se recorren los circuitos del derecho y del revés.
+Para formar el dataset he usado la soulcion de el sigelineas algoritmica, donde cada N=5 iteraciones se guarda la imagen de la calcula junto con los valores generados por el control, esto se registra en un data.csv para mantener los datos ordenados. Es importante no hacerlo en cada iteracion ya que seria malgastar espacio y tiempo porque muchas imagenes serian casi iguales y no aportarian informacion nueva. Para obtener aun mas datos, se recorren los circuitos del derecho y del revés.Al no estar balanceado, debería haber muchas mas imagenes de trazas rectas ya que son las mas comunes en los circuitos, y menos curvas, por lo que el comportamiento del dron podria empeorar.
+
+### Validación
+Usamos las mismas metricas que el caso anterior.
+```
+v: MSE 0.0111 | MAE 0.0431 | R2 0.9873
+w: MSE 0.0058 | MAE 0.0350 | R2 0.9361
+```
+Los errores MSE y MAE bajan lo cual es bueno porque significa que el modelo se aleja menos en general del valor del experto. Pero en cuanto a R², **v**  se mantiene mas o meno sigual pero **w** baja, esto indica que el modelo ha perdido un poco de la capacidad que tenía para predecir los giros. Pero no baja muy drasticamente por lo que no es grave.
+
