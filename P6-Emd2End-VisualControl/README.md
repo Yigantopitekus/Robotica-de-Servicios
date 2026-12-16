@@ -77,3 +77,13 @@ Para tratar de seguir mejorando el resultado, vamos a analizar los datos obtenid
 3. recto:-0.05 ≤ w ≤ 0.05
 4. suave_izquierda: 0.05 < w ≤ 0.35
 5. brusco_izquierda:  w > 0.35
+
+En total salió lo siguiente:
+| Clase | Original | Undersampling |
+|---|---:|---:|
+| recto | 17.807 | 2.456 |
+| suave_izquierda | 4.720 | 2.456 |
+| suave_derecha | 4.379 | 2.456 |
+| brusco_derecha | 2.566 | 2.456 |
+| brusco_izquierda | 2.456 | 2.456 |
+| **Total** | **31.928** | **12.280** |
