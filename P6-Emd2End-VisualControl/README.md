@@ -70,5 +70,10 @@ Los errores MSE y MAE bajan lo cual es bueno porque significa que el modelo se a
 
 https://github.com/user-attachments/assets/2207c48c-5507-44e6-98da-a72f7d67f0d4
 
-
-
+# Dataset Balanceado (Undersampling)
+Para tratar de seguir mejorando el resultado, vamos a analizar los datos obtenidos del dataset anterior para clasificar las imagenes enn 5 clases en funcion de el valor de **w**:
+1. brusco_derecha: w < -0.35
+2. suave_derecha:-0.35 ≤ w < -0.05
+3. recto:-0.05 ≤ w ≤ 0.05
+4. suave_izquierda: 0.05 < w ≤ 0.35
+5. brusco_izquierda:  w > 0.35
