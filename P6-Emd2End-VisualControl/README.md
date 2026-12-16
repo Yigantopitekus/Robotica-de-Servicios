@@ -91,8 +91,25 @@ En total salió lo siguiente:
 
 La idea del undersampling es quitar muestras de las clases que mas tienen hasta que se igualen con las que menos tienen, la lógica detras de esto es que si predomina una sola clase sobre el resto, lo mas probable es que haya muchisimas muestras que no aportan informacion nueva ya que son extremadamente similares a otras, lo que puede hacer que el modelo se "acostumbre" a esos casos ya que es de lo que mas hay. Por otro lado hay que tener cuidado porque haciendo esto se podría perder informacion valiosa.
 
-# Resultados
+## Resultados
 
 [Screencast from 2026-12-16 19-33-24.webm](https://github.com/user-attachments/assets/daf4a3da-75aa-42d0-b356-ea7ec26ce2f1)
 
 Se puede ver una mejora en el funcionamiento sobre todo a la hora de tomar las curvas, donde las oscilaciones son menos notables y la reincorporación a la traza recta es mas suave y rapida.
+
+
+# Dataset Balanceado (Oversampling)
+
+Para este otro tipo de balanceo, vamos a repetir aleatoriamente los datos  de las clases con menos muestras para que tengan la misma cantidad que las clases mas grandes. Lo ideal seria grabar mas muestras de los casos requeridos en lugar de repetirlas, pero por comodidad y sencillez vamos a hacerlo de esta manera. Debería quedar algo así:
+
+| Clase | Original | Oversampling |
+|---|---:|---:|
+| recto | 17.807 | 17.807 |
+| suave_izquierda | 4.720 | 17.807 |
+| suave_derecha | 4.379 | 17.807 |
+| brusco_derecha | 2.566 | 17.807 |
+| brusco_izquierda | 2.456 | 17.807 |
+| **Total** | **31.928** | **89035** |
+
+Se genera un dataset muy grande de unas 90k imagenes, aunque es cierto que las repetidas no aportan nueva informacion, aportan mas frecuencia de las clases con menor volumen en el entrenamiento, haciendo que todas tengan la misma relevancia, y evita que una sola clase tome el control del comportamiento del modelo. Otra manera mejor de hacerlo seria modificar las imagenes repetidas con cambios de luz, ruido, etc... para mayor diversidad, pero en Unibotics el escenario es bastante monotono por lo que no tendria un impacto relevante. Si se va ha entrenar al modelo de esta manera hay que tener en mente el overfitting, al haber muchas imagenes repetidas, el modelo puede memorizar ciertas escenas evitando que generalice, para ello usamos el early stopping.
+
