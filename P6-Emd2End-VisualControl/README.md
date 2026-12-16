@@ -38,12 +38,11 @@ La validacion se basa en el MSE, MAE y R²
 - MAE: Error medio absoluto, cuanto se desvia de media la prediccion, cuanto mas baja mejor
 - R²: Proporcion de variación de los datos que el modelo puede predecir, va de 0 a 1, si es 1 lo hace perfecto y si es 0 no es mejor que hacerlo al azar.
 
-
-
 ```
 v: MSE 0.0249 | MAE 0.0702 | R2 0.9747
 w: MSE 0.0103 | MAE 0.0686 | R2 0.9872
 ```
+R² de 0,975 y 0,987 es un resultado sólido. Al ser un dataset balanceado con muchas curvas, w varía mucho más , y con más dispersión el error absoluto crece aunque el modelo sea bueno respecto a los otros datasets. Por eso R² es la métrica justa entre datasets. Que 
 ### Resultados
 
 https://github.com/user-attachments/assets/cac447e1-274f-41b1-b6ed-1609e6d7a07e
@@ -65,7 +64,7 @@ Usamos las mismas metricas que el caso anterior.
 v: MSE 0.0111 | MAE 0.0431 | R2 0.9873
 w: MSE 0.0058 | MAE 0.0350 | R2 0.9361
 ```
-Los errores MSE y MAE bajan lo cual es bueno porque significa que el modelo se aleja menos en general del valor del experto. Pero en cuanto a R², **v**  se mantiene mas o meno sigual pero **w** baja, esto indica que el modelo ha perdido un poco de la capacidad que tenía para predecir los giros. Pero no baja muy drasticamente por lo que no es grave.
+Es cierto que MSE y MAE bajan, pero en buena parte porque el problema es más fácil, más de la mitad de las imágenes son rectas. El dato relevante es R² de w, que baja de 0,987 a 0,936 que significa que hay un 6% de datos mas que el modelo no puede predecir.
 
 ## Resultados
 
@@ -90,7 +89,12 @@ En total salió lo siguiente:
 | **Total** | **31.928** | **12.280** |
 
 La idea del undersampling es quitar muestras de las clases que mas tienen hasta que se igualen con las que menos tienen, la lógica detras de esto es que si predomina una sola clase sobre el resto, lo mas probable es que haya muchisimas muestras que no aportan informacion nueva ya que son extremadamente similares a otras, lo que puede hacer que el modelo se "acostumbre" a esos casos ya que es de lo que mas hay. Por otro lado hay que tener cuidado porque haciendo esto se podría perder informacion valiosa.
-
+## Validación
+```
+v: MSE 0.0208 | MAE 0.0551 | R2 0.9765
+w: MSE 0.0052 | MAE 0.0398 | R2 0.9408
+```
+Las métricas no dan una mejora clara.Los errores de v empeoran y w queda prácticamente igual.  Al descartar el gran cantidad  de los datos  sobre todo rectas (17.807 → 2.456), que son justo donde la velocidad es más alta y estable, así que v sufre. En w, que es lo que gobierna la dirección, se mantiene el nivel con menos datos.
 ## Resultados
 
 [Screencast from 2026-12-16 19-33-24.webm](https://github.com/user-attachments/assets/daf4a3da-75aa-42d0-b356-ea7ec26ce2f1)
@@ -113,3 +117,13 @@ Para este otro tipo de balanceo, vamos a repetir aleatoriamente los datos  de la
 
 Se genera un dataset muy grande de unas 90k imagenes, aunque es cierto que las repetidas no aportan nueva informacion, aportan mas frecuencia de las clases con menor volumen en el entrenamiento, haciendo que todas tengan la misma relevancia, y evita que una sola clase tome el control del comportamiento del modelo. Otra manera mejor de hacerlo seria modificar las imagenes repetidas con cambios de luz, ruido, etc... para mayor diversidad, pero en Unibotics el escenario es bastante monotono por lo que no tendria un impacto relevante. Si se va ha entrenar al modelo de esta manera hay que tener en mente el overfitting, al haber muchas imagenes repetidas, el modelo puede memorizar ciertas escenas evitando que generalice, para ello usamos el early stopping.
 
+
+Para el entrenamiento es importante no usar las imagenes repetidas para el test/validacion, por lo que antes de separarlos, se crea el test y la validacion con las imagenes originales no duplicadas.
+## Validacion
+
+```
+v: MSE 0.0096 | MAE 0.0419 | R2 0.9847
+w: MSE 0.0044 | MAE 0.0365 | R2 0.9506
+```
+
+Es el mejor en MSE de v y w y el mejor R² de w hasta ahora. MSE baja  pero el MAE casi no se mueve. Es decir, el error típico no cambia, lo que se reduce son los errores grandes. Además, usar solo imágenes originales en validación evita que el modelo "gane" por memorizar duplicados.
