@@ -48,6 +48,7 @@ w: MSE 0.0103 | MAE 0.0686 | R2 0.9872
 
 https://github.com/user-attachments/assets/cac447e1-274f-41b1-b6ed-1609e6d7a07e
 
+Es un resultado bastante sólido, pero se le puede poner algunas pegas, por ejemplo, en algunas curvas llega a oscilar un poco donde se sale y entra otra vez a la curva repetidamente, o caundo se vuelve a incorporar a la recta[Screencast from 2026-12-16 19-33-24.webm](https://github.com/user-attachments/assets/c53ee3fc-38d6-420a-8525-2523eca8a335)
 
 # Dataset Desbalanceado
 El siguiente paso para probar un modelo entrenado es hacer nuestro propio dataset, pero primero vamos a estudiar el comportamiento del modelo usando un dataset sin balancear. Los datos recaudados para este dataset son aproximadamente 31K imagenes de los 3 circuitos, recorrido por defecto y empezando mirando al otro lado. Y se prueba en simple circuit.
@@ -89,3 +90,9 @@ En total salió lo siguiente:
 | **Total** | **31.928** | **12.280** |
 
 La idea del undersampling es quitar muestras de las clases que mas tienen hasta que se igualen con las que menos tienen, la lógica detras de esto es que si predomina una sola clase sobre el resto, lo mas probable es que haya muchisimas muestras que no aportan informacion nueva ya que son extremadamente similares a otras, lo que puede hacer que el modelo se "acostumbre" a esos casos ya que es de lo que mas hay. Por otro lado hay que tener cuidado porque haciendo esto se podría perder informacion valiosa.
+
+# Resultados
+
+[Screencast from 2026-12-16 19-33-24.webm](https://github.com/user-attachments/assets/daf4a3da-75aa-42d0-b356-ea7ec26ce2f1)
+
+Se puede ver una mejora en el funcionamiento sobre todo a la hora de tomar las curvas, donde las oscilaciones son menos notables y la reincorporación a la traza recta es mas suave y rapida.
