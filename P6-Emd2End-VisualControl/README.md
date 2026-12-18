@@ -136,3 +136,5 @@ Es el mejor en MSE de v y w y el mejor R² de w hasta ahora. MSE baja  pero el M
 
 https://github.com/user-attachments/assets/593800f6-9b2e-429d-a84e-d6bb0b097872
 
+# Robustez
+En este apartado partimos de el modelo de oversampling, y al dataset le añadimos datos de robustez donde el coche inicia en una posición erronea, ej: orientado hacia fuera, desplazado de la linea etc...Esto permite al modelo que se recupere en caso de que se salga de la línea.
