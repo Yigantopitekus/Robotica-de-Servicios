@@ -58,6 +58,9 @@ Los parametros de entrenamiento de este caso son similares, los cambios estan en
 ### Recopilacion de los datos
 Para formar el dataset he usado la soulcion de el sigelineas algoritmica, donde cada N=5 iteraciones se guarda la imagen de la calcula junto con los valores generados por el control, esto se registra en un data.csv para mantener los datos ordenados. Es importante no hacerlo en cada iteracion ya que seria malgastar espacio y tiempo porque muchas imagenes serian casi iguales y no aportarian informacion nueva. Para obtener aun mas datos, se recorren los circuitos del derecho y del revés.Al no estar balanceado, debería haber muchas mas imagenes de trazas rectas ya que son las mas comunes en los circuitos, y menos curvas, por lo que el comportamiento del dron podria empeorar.
 
+<img width="252" height="262" alt="image" src="https://github.com/user-attachments/assets/868a0f5e-7462-45b8-a06f-87767a52d0a8" />
+
+Esta es la distribución de clases que se ha encontrado, en este escenario no se aplica.
 ### Validación
 Usamos las mismas metricas que el caso anterior.
 ```
