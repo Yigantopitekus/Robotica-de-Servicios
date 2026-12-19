@@ -38,6 +38,8 @@ La validacion se basa en el MSE, MAE y R²
 - MAE: Error medio absoluto, cuanto se desvia de media la prediccion, cuanto mas baja mejor
 - R²: Proporcion de variación de los datos que el modelo puede predecir, va de 0 a 1, si es 1 lo hace perfecto y si es 0 no es mejor que hacerlo al azar.
 
+### Test
+Se usan las mismas metricas que en la validació, pero en lugar de cada Epoch, se realzia una vez usando el dataset de Test
 ```
 v: MSE 0.0249 | MAE 0.0702 | R2 0.9747
 w: MSE 0.0103 | MAE 0.0686 | R2 0.9872
@@ -61,8 +63,9 @@ Para formar el dataset he usado la soulcion de el sigelineas algoritmica, donde 
 <img width="1089" height="640" alt="Distribución de clases del dataset original(1)" src="https://github.com/user-attachments/assets/1c0fc1ab-8552-4cdc-832f-50282d217f98" />
 
 Esta es la distribución de clases que se ha encontrado, en este escenario no se aplica.
-### Validación
-Usamos las mismas metricas que el caso anterior.
+
+## Test
+Se usan las mismas metricas que en la validación, pero en lugar de cada Epoch, se realzia una vez usando el dataset de Test
 ```
 v: MSE 0.0111 | MAE 0.0431 | R2 0.9873
 w: MSE 0.0058 | MAE 0.0350 | R2 0.9361
@@ -92,7 +95,9 @@ En total salió lo siguiente:
 | **Total** | **31.928** | **12.280** |
 
 La idea del undersampling es quitar muestras de las clases que mas tienen hasta que se igualen con las que menos tienen, la lógica detras de esto es que si predomina una sola clase sobre el resto, lo mas probable es que haya muchisimas muestras que no aportan informacion nueva ya que son extremadamente similares a otras, lo que puede hacer que el modelo se "acostumbre" a esos casos ya que es de lo que mas hay. Por otro lado hay que tener cuidado porque haciendo esto se podría perder informacion valiosa.
-## Validación
+
+## Test
+Se usan las mismas metricas que en la validació, pero en lugar de cada Epoch, se realzia una vez usando el dataset de Test
 ```
 v: MSE 0.0208 | MAE 0.0551 | R2 0.9765
 w: MSE 0.0052 | MAE 0.0398 | R2 0.9408
@@ -122,7 +127,9 @@ Se genera un dataset muy grande de unas 90k imagenes, aunque es cierto que las r
 
 
 Para el entrenamiento es importante no usar las imagenes repetidas para el test/validacion, por lo que antes de separarlos, se crea el test y la validacion con las imagenes originales no duplicadas.
-## Validacion
+
+## Test
+Se usan las mismas metricas que en la validació, pero en lugar de cada Epoch, se realzia una vez usando el dataset de Test
 
 ```
 v: MSE 0.0096 | MAE 0.0419 | R2 0.9847
@@ -132,7 +139,6 @@ w: MSE 0.0044 | MAE 0.0365 | R2 0.9506
 Es el mejor en MSE de v y w y el mejor R² de w hasta ahora. MSE baja  pero el MAE casi no se mueve. Es decir, el error típico no cambia, lo que se reduce son los errores grandes. Además, usar solo imágenes originales en validación evita que el modelo "gane" por memorizar duplicados.
 
 ## Resultados
-
 
 https://github.com/user-attachments/assets/593800f6-9b2e-429d-a84e-d6bb0b097872
 
