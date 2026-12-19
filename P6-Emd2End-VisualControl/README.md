@@ -144,3 +144,7 @@ https://github.com/user-attachments/assets/593800f6-9b2e-429d-a84e-d6bb0b097872
 
 # Robustez
 En este apartado partimos de el modelo de oversampling, y al dataset le añadimos datos de robustez donde el coche inicia en una posición erronea, ej: orientado hacia fuera, desplazado de la linea etc...Esto permite al modelo que se recupere en caso de que se salga de la línea.
+
+[Screencast from 2026-12-19 19-36-11.webm](https://github.com/user-attachments/assets/2c268282-1fb9-4abb-8ac9-ea4b88cdf975)
+
+Es un resultado funcional, pero aún oscila un poco, esto se debe a que la parte del dataset correspondiente a la recuperacion es muy pequeña, se soluciona fácilmente grabando mas muestras pero por cuestion de tiempo y principalmente problemas de espacio no he podido grabar más.
