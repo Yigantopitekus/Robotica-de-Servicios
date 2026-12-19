@@ -20,7 +20,11 @@ Por otro lado **v** y **w** se normalizan de 0 a 1 para que ninguna tenga mas pe
 Para poder testear el modelo, usamos un 80% de los datos para entrenar y un 20% de los datos para testear, las muestras se separan "al azar", usando un _random_state_, pero el resultado seria igual si su valor no varía, esto permita que sea reproducible.
 
 ### Red Neuronal
-Algunos parametros a mencionar son, que se añade una _capa_de_dropout_ para evitar sobreajuste, esto es, si durante varias epocas seguidas el modelo no mejora notablemente su precision el entrenamiento para. De esta manera,  el modelo ya no esta aprendiendo mucho mas, si siguiese empezaria a memorizar las escenas en lugar de generalizar.
+Se utiliza PilotNet, una red neuronal convolucional (CNN) desarrollada por NVIDIA para la conducción autónoma mediante aprendizaje End-to-End. La red recibe una imagen de la cámara (RGB, 200x66 píxeles), extrae características visuales mediante capas convolucionales y las procesa mediante capas conectadas para obtener dos salidas: la velocidad lineal (v) y la velocidad angular (w). De esta manera, aprende directamente a relacionar las imágenes del entorno con las acciones de conducción, sin necesidad de detectar explícitamente las líneas del circuito.
+
+En nuestro caso concreto, se añade una capa Dropout con un valor de 0.3 para reducir el sobreajuste. Durante el entrenamiento, desactiva aleatoriamente el 30 % de las activaciones de la capa, evitando que la red dependa demasiado de neuronas concretas para buscar una mejor generalización. Durante la validación y el test no se usa.
+
+Tambien se usa _Early Stopping_ que significa que si durante PATIENT=5 Epoch la red no mejora los resultados de validación, se para el entrenamiento.
 
 ### Entrenamiento
 La fase de entrenamiento es un bucle donde se pasan lotes de imagenes y el modelo intenta predecir la v y w adecuadas, se comparan con los valores del experto y se calcula el error con una función de pérdiada en función del error, se ajustan los pesos de la red neuronal.
