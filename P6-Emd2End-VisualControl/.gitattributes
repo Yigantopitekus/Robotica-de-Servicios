@@ -1,0 +1,2 @@
+myDataset/**/*.png filter=lfs diff=lfs merge=lfs -text
+myDataset/**/*.jpg filter=lfs diff=lfs merge=lfs -text
